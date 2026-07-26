@@ -58,3 +58,11 @@ Run the CLI repository tests with:
 ```bash
 pnpm test
 ```
+
+## Publishing
+
+```bash
+pnpm release
+```
+
+This runs the test suite and rebuilds `dist/` before publishing.
