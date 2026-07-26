@@ -1,0 +1,48 @@
+{
+  "name": "create-floe",
+  "version": "0.1.0",
+  "description": "An opinionated Next.js starter CLI with modern tooling and sensible defaults",
+  "keywords": [
+    "cli",
+    "create-next-app",
+    "floe",
+    "next.js",
+    "starter"
+  ],
+  "homepage": "https://github.com/Lukas1098/create-floe#readme",
+  "bugs": {
+    "url": "https://github.com/Lukas1098/create-floe/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lukas1098/create-floe.git"
+  },
+  "bin": {
+    "create-floe": "./dist/cli.js",
+    "floe": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "pnpm build && node --test",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.7.0",
+    "cleye": "^2.6.0",
+    "execa": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.12.4"
+}
