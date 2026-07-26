@@ -16,8 +16,14 @@ const scripts = {
   format: "oxfmt",
   "format:check": "oxfmt --check",
   typecheck: "tsc --noEmit",
-  check: "pnpm format:check && pnpm lint && pnpm typecheck",
+  test: "vitest",
+  "test:run": "vitest run --passWithNoTests",
+  knip: "knip",
+  spellcheck: "cspell .",
+  analyze: "next experimental-analyze",
+  check: "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:run && pnpm knip",
   "check:fix": "pnpm format && pnpm lint:fix",
+  prepare: "node scripts/install-hooks.mjs",
 };
 
 const eslintConfigs = [

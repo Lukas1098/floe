@@ -1,13 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-
-type PackageJson = {
-  scripts?: Record<string, string>;
-  pnpm?: {
-    onlyBuiltDependencies?: string[];
-    [key: string]: unknown;
-  };
-};
 
 const config = `pre-commit:
   jobs:
@@ -20,76 +12,26 @@ const config = `pre-commit:
       stage_fixed: true
 `;
 
-const addSectionEntry = (source: string, key: string, entry: string) => {
-  const lines = source.replaceAll("\r\n", "\n").trimEnd().split("\n");
-  const sectionStart = lines.indexOf(`${key}:`);
+const installer = `import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 
-  if (sectionStart === -1) {
-    return `${lines.join("\n")}\n${key}:\n${entry}\n`;
-  }
+if (existsSync(".git")) {
+  const result = spawnSync(
+    process.execPath,
+    ["node_modules/lefthook/bin/index.js", "install"],
+    { stdio: "inherit" },
+  );
 
-  let sectionEnd = sectionStart + 1;
-
-  while (sectionEnd < lines.length) {
-    const line = lines[sectionEnd];
-    if (line === undefined || (line !== "" && !/^\s/.test(line))) break;
-    sectionEnd += 1;
-  }
-
-  if (lines.slice(sectionStart + 1, sectionEnd).some((line) => line.trim() === entry.trim())) {
-    return `${lines.join("\n")}\n`;
-  }
-
-  while (sectionEnd > sectionStart + 1 && lines[sectionEnd - 1]?.trim() === "") {
-    sectionEnd -= 1;
-  }
-
-  lines.splice(sectionEnd, 0, entry);
-  return `${lines.join("\n")}\n`;
-};
+  if (result.error) throw result.error;
+  process.exitCode = result.status ?? 1;
+}
+`;
 
 export const configureLefthook = async (destination: string) => {
-  const packagePath = join(destination, "package.json");
-  const workspacePath = join(destination, "pnpm-workspace.yaml");
-  const packageJson = JSON.parse(await readFile(packagePath, "utf8")) as PackageJson;
-  let workspace: string | undefined;
-
-  try {
-    workspace = await readFile(workspacePath, "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
-
-  const usesAllowBuilds = workspace !== undefined && /^allowBuilds:\s*$/m.test(workspace);
-
-  packageJson.scripts = {
-    ...packageJson.scripts,
-    prepare: "lefthook install",
-  };
-
-  if (!usesAllowBuilds) {
-    const onlyBuiltDependencies = packageJson.pnpm?.onlyBuiltDependencies ?? [];
-    packageJson.pnpm = {
-      ...packageJson.pnpm,
-      onlyBuiltDependencies: [...new Set([...onlyBuiltDependencies, "lefthook"])],
-    };
-  }
-
-  const writes = [
-    writeFile(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`),
+  const scripts = join(destination, "scripts");
+  await mkdir(scripts, { recursive: true });
+  await Promise.all([
     writeFile(join(destination, "lefthook.yml"), config),
-  ];
-
-  if (workspace !== undefined) {
-    writes.push(
-      writeFile(
-        workspacePath,
-        usesAllowBuilds
-          ? addSectionEntry(workspace, "allowBuilds", "  lefthook: true")
-          : addSectionEntry(workspace, "onlyBuiltDependencies", "  - lefthook"),
-      ),
-    );
-  }
-
-  await Promise.all(writes);
+    writeFile(join(scripts, "install-hooks.mjs"), installer),
+  ]);
 };
