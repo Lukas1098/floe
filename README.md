@@ -28,12 +28,13 @@ pnpm add --global create-floe
 floe my-app
 ```
 
-The generated project uses pnpm, TypeScript, the App Router, Tailwind CSS,
-Turbopack, a `src/` directory, typed routes, Oxlint, and Oxfmt.
+The generated project uses Node.js 24, pnpm, strict TypeScript, the App Router,
+Tailwind CSS, Turbopack, typed routes, Oxlint, Oxfmt, Lefthook, Vitest, Testing
+Library, Knip, CSpell, T3 Env, Zod, shadcn, GitHub Actions, and Renovate.
 
 ## Local development
 
-Node.js 24 or newer and pnpm are required.
+Node.js 24 or newer and pnpm 11 or newer are required.
 
 From this repository:
 

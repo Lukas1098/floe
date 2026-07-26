@@ -1,19 +1,18 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const nextConfig = `import type { NextConfig } from "next";
+import { env } from "./src/env";
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
 };
 
+void env;
+
 export default nextConfig;
 `;
 
 export const configureNext = async (destination: string) => {
-  await Promise.all([
-    writeFile(join(destination, "next.config.ts"), nextConfig),
-    mkdir(join(destination, "src", "components"), { recursive: true }),
-    mkdir(join(destination, "src", "lib"), { recursive: true }),
-  ]);
+  await writeFile(join(destination, "next.config.ts"), nextConfig);
 };
