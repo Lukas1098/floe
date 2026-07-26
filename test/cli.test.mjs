@@ -17,7 +17,7 @@ test("--version shows the package version", () => {
   const result = run("--version");
 
   assert.equal(result.status, 0);
-  assert.equal(result.stdout.trim(), "0.2.0");
+  assert.equal(result.stdout.trim(), "0.3.0");
 });
 
 test("invalid names fail before generation", () => {
