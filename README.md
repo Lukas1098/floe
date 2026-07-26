@@ -29,7 +29,7 @@ floe my-app
 ```
 
 The generated project uses pnpm, TypeScript, the App Router, Tailwind CSS,
-Turbopack, a `src/` directory, typed routes, Oxlint, and Oxfmt.
+Turbopack, a clean `src/` starter, typed routes, Oxlint, Oxfmt, and Lefthook.
 
 ## Local development
 

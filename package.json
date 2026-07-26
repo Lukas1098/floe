@@ -1,6 +1,6 @@
 {
   "name": "create-floe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An opinionated Next.js starter CLI with modern tooling and sensible defaults",
   "keywords": [
     "cli",
