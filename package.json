@@ -9,14 +9,14 @@
     "next.js",
     "starter"
   ],
-  "homepage": "https://github.com/Lukas1098/create-floe#readme",
+  "homepage": "https://github.com/Lukas1098/floe#readme",
   "bugs": {
-    "url": "https://github.com/Lukas1098/create-floe/issues"
+    "url": "https://github.com/Lukas1098/floe/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lukas1098/create-floe.git"
+    "url": "git+https://github.com/Lukas1098/floe.git"
   },
   "bin": {
     "create-floe": "./dist/cli.js",
