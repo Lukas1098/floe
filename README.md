@@ -1,68 +1,51 @@
 # floe
 
-An opinionated Next.js starter generator built on the latest official
-`create-next-app`.
+> A modern Next.js starter, without the setup.
 
-## Usage
-
-```bash
+```sh
 pnpm create floe@latest my-app
+cd my-app
+pnpm dev
 ```
 
-Without an explicit version:
+Floe starts with the latest official `create-next-app` and adds sensible
+defaults for type safety, code quality, testing, and automation.
 
-```bash
-pnpm create floe my-app
-```
+Requires Node.js 24+ and pnpm 11+.
 
-Or execute the npm package directly:
+## What you get
 
-```bash
-pnpm dlx create-floe@latest my-app
-```
+| Area        | Included                                                        |
+| ----------- | --------------------------------------------------------------- |
+| App         | Next.js App Router, React, TypeScript, Tailwind CSS, shadcn     |
+| Quality     | Oxlint, Oxfmt, Knip, CSpell                                    |
+| Testing     | Vitest, Testing Library                                         |
+| Environment | T3 Env, Zod                                                     |
+| Workflow    | pnpm, Lefthook, typed routes, GitHub Actions, Renovate          |
 
-Or install it globally:
+## Development
 
-```bash
-pnpm add --global create-floe
-floe my-app
-```
-
-The generated project uses Node.js 24, pnpm, strict TypeScript, the App Router,
-Tailwind CSS, Turbopack, typed routes, Oxlint, Oxfmt, Lefthook, Vitest, Testing
-Library, Knip, CSpell, T3 Env, Zod, shadcn, GitHub Actions, and Renovate.
-
-## Local development
-
-Node.js 24 or newer and pnpm 11 or newer are required.
-
-From this repository:
-
-```bash
+```sh
 pnpm install
+pnpm test
+```
+
+To try the CLI locally:
+
+```sh
 pnpm build
 pnpm link --global
-```
-
-Then, from the directory where you want the test project:
-
-```bash
 floe test-app
-cd test-app
-pnpm check
-pnpm build
-```
-
-Run the CLI repository tests with:
-
-```bash
-pnpm test
 ```
 
 ## Publishing
 
-```bash
+```sh
 pnpm release
 ```
 
 This runs the test suite and rebuilds `dist/` before publishing.
+
+## License
+
+[MIT](LICENSE)
