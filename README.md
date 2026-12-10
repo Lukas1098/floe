@@ -1,6 +1,14 @@
-# floe
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3cf6ef85-72aa-4de2-b4bf-3cadb920086d" width="96" height="96" alt="Floe" />
+</p>
 
-> A modern Next.js starter, without the setup.
+<h1 align="center">floe</h1>
+
+<p align="center">
+  A modern Next.js starter, without the setup.
+</p>
+
+## Getting started
 
 ```sh
 pnpm create floe@latest my-app
@@ -8,20 +16,20 @@ cd my-app
 pnpm dev
 ```
 
-Floe starts with the latest official `create-next-app` and adds sensible
-defaults for type safety, code quality, testing, and automation.
-
 Requires Node.js 24+ and pnpm 11+.
 
-## What you get
+Floe extends the official `create-next-app` with sensible defaults
+for type safety, code quality, testing, and automation.
 
-| Area        | Included                                                        |
-| ----------- | --------------------------------------------------------------- |
-| App         | Next.js App Router, React, TypeScript, Tailwind CSS, shadcn     |
-| Quality     | Oxlint, Oxfmt, Knip, CSpell                                    |
-| Testing     | Vitest, Testing Library                                         |
-| Environment | T3 Env, Zod                                                     |
-| Workflow    | pnpm, Lefthook, typed routes, GitHub Actions, Renovate          |
+## What's included
+
+- **Framework** — Next.js, React, TypeScript
+- **Styling** — Tailwind CSS, shadcn
+- **Code quality** — Oxlint, Oxfmt, Knip, CSpell
+- **Testing** — Vitest, Testing Library
+- **Environment** — T3 Env, Zod
+- **Tooling** — pnpm, Lefthook, typed routes
+- **Automation** — GitHub Actions, Renovate
 
 ## Development
 
@@ -30,7 +38,7 @@ pnpm install
 pnpm test
 ```
 
-To try the CLI locally:
+Test the CLI locally:
 
 ```sh
 pnpm build
@@ -44,7 +52,7 @@ floe test-app
 pnpm release
 ```
 
-This runs the test suite and rebuilds `dist/` before publishing.
+Runs tests and rebuilds `dist/` before publishing.
 
 ## License
 
